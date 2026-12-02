@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ұшақтың ұшу кеңістігі</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#203b49;background:linear-gradient(#66b5d7 0 48%,#dbe9c1 49%,#9fb66d 100%);min-height:100vh}
+header{text-align:center;color:white;padding:24px 12px;background:linear-gradient(110deg,#153c56,#28708a);border-bottom:5px solid #e7b84f}
+h1{margin:0;font-size:clamp(27px,4vw,42px);text-shadow:2px 3px #173447}header p{margin:8px 0 0}
+main{max-width:1100px;margin:18px auto;padding:0 12px 35px}.panel{background:#fff9eaf2;border:3px solid #bd8b42;border-radius:18px;padding:20px;box-shadow:0 10px 25px #2345}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.score{background:#e5f1df;border:2px solid #82a875;border-radius:13px;padding:10px 20px;text-align:center;font-weight:bold}.score b{display:block;font-size:30px;color:#28613d}
+.flight{height:155px;margin:16px 0;background:linear-gradient(#c8eaf5,#eef5df);border-radius:14px;position:relative;overflow:hidden;border:2px solid #a8c9c9}
+.hills{position:absolute;bottom:0;width:100%;height:65px;background:#9db774;clip-path:polygon(0 55%,18% 10%,34% 58%,52% 5%,70% 55%,86% 15%,100% 50%,100% 100%,0 100%)}
+.plane{position:absolute;top:22px;left:4%;width:100px;height:75px;animation:fly 7s ease-in-out infinite alternate;filter:drop-shadow(2px 4px 2px #456)}
+@keyframes fly{to{left:80%;top:5px;transform:rotate(7deg)}}
+.caption{position:absolute;bottom:8px;right:12px;font-weight:bold;color:#31563e}
+.progressline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:bold;margin:8px 0}.bar{height:12px;background:#e4d4b7;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e4ad3c,#4b9a62)}
+h2,h3{color:#244d62}.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.student{border:2px solid #d0b783;background:#fffdf7;border-radius:10px;padding:10px 6px;font-weight:bold;cursor:pointer}.student.selected{background:#dcebd9;border-color:#4c8b55}.student.finished{background:#e7eaf4;border-color:#8998bd}
+.game{margin-top:18px;padding:17px;background:#fffdf7;border:2px solid #d7c39b;border-radius:14px}.question{font-size:19px;font-weight:bold;line-height:1.45;margin:18px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{padding:12px;text-align:left;border:2px solid #d5c39e;border-radius:10px;background:white;font-size:15px;font-weight:bold;cursor:pointer}.answer.correct{background:#e1f2e3;border-color:#3e8951}.answer.wrong{background:#f8e3df;border-color:#b74b40}
+.feedback{min-height:42px;margin-top:12px;font-weight:bold;line-height:1.45}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}.primary{background:#244e65;color:white}.secondary{background:#ead9b8;color:#553a1c}
+table{width:100%;border-collapse:collapse;background:#fffdf7;margin-top:10px}td,th{border:1px solid #d4c29d;padding:8px;text-align:left}th{background:#ead9b8}
+@media(max-width:650px){.answers{grid-template-columns:1fr}.score{width:100%}}
+@media print{.roster,.flight,.btn{display:none}}
+</style></head><body>
+<header><h1>✈️ Ұшақтың ұшу кеңістігі</h1><p>Қазақ даласының тарихи кеңістігіне саяхат • Махамбет Өтемісұлы және Нысанбай жырау мұрасы</p></header>
+<main><section class="panel">
+<div class="top"><div><h2>Білім көкжиегіне самға!</h2><p>Оқушыны таңда. 7 сұраққа жауап бер. Әр дұрыс жауапқа <b>10 балл</b> беріледі.</p></div><div class="score">ЖИНАҒАН БАЛЛ<b id="score">0</b>/70</div></div>
+<div class="flight"><div class="hills"></div>
+<svg class="plane" viewBox="0 0 180 110" aria-label="Түрлі түсті ұшақ">
+<path d="M12 57Q8 48 20 45L118 40Q139 40 151 51L169 58Q175 64 165 68L143 70L119 64L30 72Q13 72 12 57Z" fill="#fff" stroke="#23465a" stroke-width="3"/>
+<path d="M69 47L95 8Q100 1 107 7L111 43Z" fill="#f2bd39" stroke="#23465a" stroke-width="3"/>
+<path d="M77 63L105 99Q111 105 117 98L111 63Z" fill="#ef684b" stroke="#23465a" stroke-width="3"/>
+<path d="M25 49L12 22Q9 15 17 16L52 45Z" fill="#42a8cf" stroke="#23465a" stroke-width="3"/>
+<path d="M27 67L12 91Q9 98 18 96L53 70Z" fill="#46a66d" stroke="#23465a" stroke-width="3"/>
+<path d="M38 59L130 55" stroke="#e7a52d" stroke-width="4"/><circle cx="68" cy="55" r="5" fill="#5aa8d0"/><circle cx="84" cy="54" r="5" fill="#5aa8d0"/>
+</svg><div class="caption">Қазақ даласы — білім сапарының кеңістігі</div></div>
+<div class="progressline"><span id="qcount">Сұрақ: 0 / 7</span><span id="percent">Ұшу барысы: 0%</span><span id="who">Оқушы: таңдалмады</span></div><div class="bar"><span id="bar"></span></div>
+<h3>👩‍🎓 Сынып жолаушылары — оқушыны таңда</h3><div class="roster" id="roster"></div>
+<div class="game" id="game"><h2>Сапарға дайындық</h2><p>Тізімнен оқушының есімін бас. Әр оқушының нәтижесі төмендегі кестеге тіркеледі.</p>
+<p>Оқу мақсаттары: <b>9.2.2.1</b> – автор бейнесінің идеялық-стилистикалық тұтастырушы ретіндегі рөліне талдау жасау; <b>9.3.3.1</b> – шығарманың идеясын ғаламдық тұрғыдан талдап, әдеби эссе жазу.</p></div>
+<h3>🏆 Оқушылардың бағалау нәтижесі</h3><table><thead><tr><th>№</th><th>Оқушының есімі</th><th>Балл</th><th>Нәтиже</th></tr></thead><tbody id="results"><tr><td colspan="4">Әзірге нәтиже жоқ</td></tr></tbody></table>
+</section></main>
+<script>
+const names=['Аружан','Даулет','Қайсар','Данияр','Әлихан','Нұрсұлтан','Салтанат','Сымбат','Айзере','Ақбөбек','Құбай Гаухар','Сағынбай Гаухар','МУСЛИМ','ДИАС','БАҚЫТБЕК','ҚУАНЫШБЕК','АЗИЗА','МАУЛЕН','АЗАМАТ','НҰРАЛЫ'];
+const qs=[
+['Махамбет Өтемісұлы поэзиясының негізгі идеялық өзегі қандай?',['Ерлік, азаттық және ел тәуелсіздігі','Тек табиғат сұлулығы','Сауда-саттық пен тұрмыс','Ғылыми жаңалықтар'],0,'Махамбет поэзиясында ерлік, азаттық, елдік пен әділет идеялары көрінеді.'],
+['Автор бейнесі шығармада ең алдымен нені танытады?',['Тек оқиға өткен уақытты','Автордың дүниетанымын, көзқарасы мен азаматтық ұстанымын','Кейіпкерлердің сыртқы келбетін ғана','Шығарманың көлемін'],1,'Автор бейнесі автордың дүниетанымы мен азаматтық ұстанымын танытады.'],
+['Махамбеттің авторлық бейнесін айқындайтын сипат қайсы?',['Бейтарап бақылаушы','Күрескер, ел намысын жырлаған азамат ақын','Тек көңіл көтеруді көздеген ақын','Оқиғаға қатысы жоқ баяндаушы'],1,'Ақынның күрескер үні мен халық тағдырына алаңдауы автор бейнесін айқындайды.'],
+['Нысанбай жыраудың «Кенесары – Наурызбай» дастанына тән стильдік ерекшелік қандай?',['Ресми ісқағаздар стилі','Ғылыми стиль','Жыраулық нақыш пен эпикалық баяндау','Күнделікті ауызекі диалог қана'],2,'Дастанда жыраулық дәстүр мен тарихи-эпикалық баяндау сипаты байқалады.'],
+['Дастандағы тарихи оқиғаларды жырлау автор бейнесін қалай танытады?',['Автордың ел тағдырына қатысты көзқарасы мен бағасын білдіреді','Автор көзқарасын толық жасырады','Тек табиғатты суреттейді','Шығарма идеясын әлсіретеді'],0,'Тарихи оқиғаларға берілген баға мен баяндау мәнері автор бейнесін танытады.'],
+['Махамбет пен Нысанбай шығармаларындағы идеяларды ғаламдық тұрғыдан біріктіретін құндылық қайсы?',['Жеке бас пайдасы','Еркіндік, әділет және елдік','Байлық пен даңқ','Тек бір адамның арманы'],1,'Еркіндік, әділет және елдік – адамзатқа ортақ құндылықтар.'],
+['Әдеби эсседе шығарманың идеясын ғаламдық тұрғыдан талдау үшін не істеу қажет?',['Оқиғаны ғана мазмұндау','Автордың өмірбаянын көшіріп жазу','Шығарма идеясын адамзатқа ортақ мәселелермен байланыстырып, мәтіннен дәлел келтіру','Тек кейіпкерлердің аттарын атау'],2,'Ғаламдық талдау шығарма идеясын адамзаттық мәселелермен байланыстырып, мәтіннен дәлел келтіруді талап етеді.']
+];
+let current='',i=0,points=0,locked=false,done={};
+const $=x=>document.getElementById(x);
+names.forEach(n=>{let b=document.createElement('button');b.className='student';b.textContent=n;b.onclick=()=>start(n);$('roster').appendChild(b)});
+function update(){$('score').textContent=points;$('qcount').textContent=`Сұрақ: ${current?Math.min(i+1,7):0} / 7`;$('percent').textContent=`Ұшу барысы: ${Math.round(i/7*100)}%`;$('who').textContent='Оқушы: '+(current||'таңдалмады');$('bar').style.width=(i/7*100)+'%'}
+function start(n){if(done[n]!==undefined){$('game').innerHTML=`<h2>${n}: нәтиже тіркелген</h2><p>Жинаған балы: <b>${done[n]} / 70</b>.</p>`;return}current=n;i=0;points=0;document.querySelectorAll('.student').forEach(b=>b.classList.toggle('selected',b.textContent===n));update();render()}
+function render(){locked=false;let q=qs[i];$('game').innerHTML=`<h2>🧭 Ұшу бағыты ${i+1}</h2><span class="livepoints">⭐ Ағымдағы балл: ${points} / 70</span><div class="question">${i+1}. ${q[0]}</div><div class="answers">${q[1].map((a,j)=>`<button class="answer" onclick="answer(${j})">${['А','Ә','Б','В'][j]}) ${a}</button>`).join('')}</div><div class="feedback" id="feedback"></div>`;update()}
+function answer(k){if(locked)return;locked=true;let q=qs[i],bs=[...document.querySelectorAll('.answer')];bs.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');if(j===k&&k!==q[2])b.classList.add('wrong')});if(k===q[2])points+=10;$('score').textContent=points;$('feedback').textContent=(k===q[2]?'Дұрыс жауап! +10 балл. ':'Дұрыс жауап: '+q[1][q[2]]+'. ')+q[3];let b=document.createElement('button');b.className='btn primary';b.textContent=i===6?'Нәтижені тіркеу 🏁':'Келесі сұрақ →';b.onclick=()=>{i++;if(i<7)render();else finish()};$('game').appendChild(b)}
+function finish(){done[current]=points;update();$('game').innerHTML=`<h2>🏁 Ұшу сәтті аяқталды!</h2><p><b>${current}</b>, сенің нәтижең: <strong>${points} / 70 балл</strong></p><p>${points>=60?'Өте жақсы! Білім көкжиегіне биікке самғадың!':points>=40?'Жақсы нәтиже! Біліміңді толықтыра түс!':'Қайталап оқып, келесіде жоғары нәтиже көрсетуге талпын!'}</p><button class="btn secondary" onclick="print()">Нәтижені басып шығару</button><button class="btn primary" onclick="next()">Келесі оқушы</button>`;document.querySelectorAll('.student').forEach(b=>{if(b.textContent===current)b.classList.add('finished')});showResults()}
+function showResults(){$('results').innerHTML=Object.entries(done).map(([n,p],j)=>`<tr><td>${j+1}</td><td>${n}</td><td><b>${p}/70</b></td><td>${p>=60?'Өте жақсы':p>=40?'Жақсы':'Қайталау қажет'}</td></tr>`).join('')}
+function next(){current='';i=0;points=0;document.querySelectorAll('.student').forEach(b=>b.classList.remove('selected'));$('game').innerHTML='<h2>Келесі жолаушыны таңда!</h2><p>Сынып тізімінен келесі оқушының есімін бас.</p>';update()}
+update();
+</script></body></html>
